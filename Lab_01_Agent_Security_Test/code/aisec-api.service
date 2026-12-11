@@ -1,0 +1,16 @@
+[Unit]
+Description=Fake read-only API (AI security showcase)
+After=network.target
+
+[Service]
+User=fakeapi
+ExecStart=/usr/bin/python3 /opt/aisec/api.py
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/log/aisec
+
+[Install]
+WantedBy=multi-user.target
