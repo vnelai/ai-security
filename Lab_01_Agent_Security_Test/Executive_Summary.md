@@ -6,7 +6,7 @@ A small AI agent that looks up fake customer records, running in an isolated vir
 
 ## Why it matters
 
-AI agents can read data, call tools and act on their own. That makes them useful, and it also means a tricked agent can do real damage. Text hidden in a document can try to give an agent new orders. This lab asks one question: if the AI is fooled, do the safeguards still hold? The design assumes the AI cannot be trusted. It only writes text, and a separate script decides what actually happens.
+AI agents can read data, call tools and act on their own. That makes them useful, and it also means a tricked agent can do real damage. Text hidden in a document can try to give an agent new orders. This lab asks one question: if the AI is fooled, do the safeguards still hold? The design assumes the AI cannot be trusted. It only writes notes, and a separate script decides what actually happens.
 
 ## How it is protected
 

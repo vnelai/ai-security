@@ -1,13 +1,15 @@
 # Lab 01: AI Agent Security Test
 
 ![A robot with an untrusted glass-domed brain and mechanical hands, surrounded by four concentric rings: a locked door, a guest list, a permission slip and a notebook with a padlock](evidence/00_hero.png)
-*The model gets zero trust. The brain only writes text, the script is the hands, and four rings of controls do the protecting. Illustration made with an AI image tool.*
+*A robot with an untrusted brain and mechanical hands, inside four rings of controls. Illustration made with an AI image tool.*
 
 A small AI agent looks up fake customer records. Security controls were built around it and each one was tested.
 
+Short read: [Executive Summary](Executive_Summary.md). Full evidence: [Report](Report.md).
+
 Everything ran inside an isolated Linux VM. The agent runs as a low-rights user and its brain is a small local model (`qwen3:4b` through Ollama), so no data leaves the machine. All the data is fake, and the only keys in here are test keys.
 
-The model gets zero trust. It only writes text, and the script is the hands. So the safety comes from walls around the script, not from hoping the model behaves.
+The model gets zero trust. It only writes notes, and the script is the hands. So the safety comes from walls around the script, not from hoping the model behaves.
 
 ## What was built and tested
 
