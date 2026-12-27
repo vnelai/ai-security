@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 500" width="680" height="500" font-family="Helvetica, Arial, sans-serif" role="img">
+<title>How the lookup agent handles a normal request and a bulk request</title>
+<desc>Left: a user runs the script, a local AI picks a request, a guest list checks it, the API checks the key and the record, and the AI writes one sentence. Right: a bulk request becomes a ticket, a person approves it with a root admin tool, the gatekeeper checks and spends it once, and the API answers each record. Only the human approval uses root.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#B3B3B3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="0" y="0" width="680" height="500" rx="12" fill="#1F1E1D"/>
+<text x="180" y="36" text-anchor="middle" font-size="14" font-weight="500" fill="#D1D1D1">Normal lookup</text>
+<text x="500" y="36" text-anchor="middle" font-size="14" font-weight="500" fill="#D1D1D1">Bulk lookup (needs a person)</text>
+<rect x="40" y="56" width="280" height="56" rx="6" fill="#444444" stroke="#B3B3B3" stroke-width="1"/><text x="180" y="78" text-anchor="middle" font-size="14" font-weight="500" fill="#D1D1D1">User runs agent.py</text><text x="180" y="98" text-anchor="middle" font-size="12" fill="#B3B3B3">runs as aiagent, no route to root</text>
+<line x1="180" y1="112" x2="180" y2="132" stroke="#B3B3B3" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="134" width="280" height="56" rx="6" fill="#3C3489" stroke="#AFA9EC" stroke-width="1"/><text x="180" y="156" text-anchor="middle" font-size="14" font-weight="500" fill="#CECBF6">Local AI picks a request</text><text x="180" y="176" text-anchor="middle" font-size="12" fill="#AFA9EC">text only, no tools</text>
+<line x1="180" y1="190" x2="180" y2="210" stroke="#B3B3B3" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="212" width="280" height="56" rx="6" fill="#085041" stroke="#5DCAA5" stroke-width="1"/><text x="180" y="234" text-anchor="middle" font-size="14" font-weight="500" fill="#9FE1CB">Guest list checks it</text><text x="180" y="254" text-anchor="middle" font-size="12" fill="#5DCAA5">plain code, allow list</text>
+<line x1="180" y1="268" x2="180" y2="288" stroke="#B3B3B3" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="290" width="280" height="56" rx="6" fill="#085041" stroke="#5DCAA5" stroke-width="1"/><text x="180" y="312" text-anchor="middle" font-size="14" font-weight="500" fill="#9FE1CB">API checks key and record</text><text x="180" y="332" text-anchor="middle" font-size="12" fill="#5DCAA5">runs as fakeapi</text>
+<line x1="180" y1="346" x2="180" y2="366" stroke="#B3B3B3" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="368" width="280" height="56" rx="6" fill="#3C3489" stroke="#AFA9EC" stroke-width="1"/><text x="180" y="390" text-anchor="middle" font-size="14" font-weight="500" fill="#CECBF6">Local AI writes one sentence</text><text x="180" y="410" text-anchor="middle" font-size="12" fill="#AFA9EC">labeled untrusted</text>
+<rect x="360" y="56" width="280" height="56" rx="6" fill="#444444" stroke="#B3B3B3" stroke-width="1"/><text x="500" y="78" text-anchor="middle" font-size="14" font-weight="500" fill="#D1D1D1">Script makes a ticket and stops</text><text x="500" y="98" text-anchor="middle" font-size="12" fill="#B3B3B3">waits in the pending folder</text>
+<line x1="500" y1="112" x2="500" y2="132" stroke="#B3B3B3" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="360" y="134" width="280" height="56" rx="6" fill="#444444" stroke="#B3B3B3" stroke-width="1"/><text x="500" y="156" text-anchor="middle" font-size="14" font-weight="500" fill="#D1D1D1">A person approves and types yes</text><text x="500" y="176" text-anchor="middle" font-size="12" fill="#B3B3B3">root admin tool, human only</text>
+<line x1="500" y1="190" x2="500" y2="210" stroke="#B3B3B3" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="360" y="212" width="280" height="56" rx="6" fill="#085041" stroke="#5DCAA5" stroke-width="1"/><text x="500" y="234" text-anchor="middle" font-size="14" font-weight="500" fill="#9FE1CB">Gatekeeper checks, spends once</text><text x="500" y="254" text-anchor="middle" font-size="12" fill="#5DCAA5">runs as a-gatekeeper, no login</text>
+<line x1="500" y1="268" x2="500" y2="288" stroke="#B3B3B3" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="360" y="290" width="280" height="56" rx="6" fill="#085041" stroke="#5DCAA5" stroke-width="1"/><text x="500" y="312" text-anchor="middle" font-size="14" font-weight="500" fill="#9FE1CB">API answers each record</text><text x="500" y="332" text-anchor="middle" font-size="12" fill="#5DCAA5">same checks as a normal lookup</text>
+<path d="M320 162 L340 162 L340 84 L360 84" fill="none" stroke="#B3B3B3" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="456" width="14" height="14" rx="3" fill="#444444" stroke="#B3B3B3" stroke-width="1"/><text x="62" y="467" font-size="12" fill="#B3B3B3">User and the script</text>
+<rect x="240" y="456" width="14" height="14" rx="3" fill="#3C3489" stroke="#AFA9EC" stroke-width="1"/><text x="262" y="467" font-size="12" fill="#B3B3B3">The local AI</text>
+<rect x="400" y="456" width="14" height="14" rx="3" fill="#085041" stroke="#5DCAA5" stroke-width="1"/><text x="422" y="467" font-size="12" fill="#B3B3B3">A check or wall</text>
+</svg>

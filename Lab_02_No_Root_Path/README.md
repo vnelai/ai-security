@@ -2,6 +2,8 @@
 
 The approval gate and action checker from Lab 01 were moved from running as root to running as plain, no-login service accounts, and the agent was left with no sudo rule that reaches root.
 
+![Flow of one lookup request, with the account each part runs as](evidence/00_flow.svg)
+
 Short read: [Executive Summary](Executive_Summary.md). Full evidence: [Report](Report.md). Steps to rebuild: [Rebuild Recipe](Rebuild_Recipe.md).
 
 Everything ran inside an isolated Linux VM with fake data only. The agent runs as a low-rights user.
