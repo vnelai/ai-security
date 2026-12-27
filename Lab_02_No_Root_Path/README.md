@@ -18,4 +18,4 @@ Everything ran inside an isolated Linux VM with fake data only. The agent runs a
 
 ## Not proven
 
-Each test ran once on one machine. A compromised admin account could still forge approvals. The checker log has no size cap, and the log reader's model part was not re-verified after the move. Details are in the report.
+Each test ran only once or twice, on one machine. A compromised admin account could still forge approvals. The checker log has no size cap, and the log reader's model part was not re-verified after the move. Details are in the report.

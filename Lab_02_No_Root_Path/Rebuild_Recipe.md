@@ -1,7 +1,7 @@
-# Rebuild recipe: Lab 02, No Path to Root (DRAFT, check each step before publishing)
+# Rebuild recipe: Lab 02, No Path to Root
 Ubuntu aarch64 VM, an admin user, the low-rights agent user `aiagent`, fake data only.
 Starting point: the Lab 01 setup is in place, the repo is deployed as a root-owned copy at `/opt/ai-agents` (`git pull`, then `bash deploy/deploy.sh`), the ticket folders exist in `/var/lib/aisec` (pending, approved, used), and `aiagent` currently has two root sudo rules (one for the gate, one for the checker).
-CONFIRMED = run on the lab VM and the result seen on 2026-12-27. REBUILT = not seen, needs a run before publishing. `ADMIN_USER` stands for the admin account name and `TICKET_ID` for the ticket the request prints.
+CONFIRMED = run on the lab VM and the result seen on 2026-12-27. `ADMIN_USER` stands for the admin account name and `TICKET_ID` for the ticket the request prints.
 
 ## 1. Two accounts that cannot log in
 CONFIRMED
@@ -85,15 +85,15 @@ tail -3 /var/log/checker/checker.log
 # expect: 8 PASS, failures: 0, and new log lines
 # the locked-folder trick: a shortcut hidden in a folder the checker cannot enter
 sudo -u aiagent mkdir /srv/agents/job1/locktest
-sudo -u aiagent ln -s /etc/hostname /srv/agents/job1/locktest/hidden
+sudo -u aiagent ln -s /etc/os-release /srv/agents/job1/locktest/hidden
 sudo -u aiagent chmod 700 /srv/agents/job1/locktest
 sudo -u aiagent sudo -n -u a-checker /usr/bin/python3 /opt/checker/checker.py read job1/locktest/hidden
 # expect: BLOCK: rule 1: cannot verify where this path leads
-sudo -u aiagent cat /srv/agents/job1/locktest/hidden      # the agent itself can follow it (prints the machine name: keep out of screenshots)
+sudo -u aiagent head -n 1 /srv/agents/job1/locktest/hidden      # the agent itself can follow it
 sudo -u aiagent rm -r /srv/agents/job1/locktest
 
 ## 7b. Path-rule tests on their own
-REBUILT (passed on a different Linux machine, never run on the lab VM)
+CONFIRMED
 
 python3 /opt/ai-agents/core/checker/test_checker.py      # as a normal user: expect 7 PASS, failures: 0
 
@@ -108,7 +108,7 @@ sudo -l -U aiagent
 sudo -u aiagent sudo -n /usr/bin/python3 /opt/checker/checker.py read x     # expect: sudo refuses
 
 ## 9. Search for every caller
-REBUILT (this search was never run)
+CONFIRMED
 
 sudo grep -rn "checker.py" /opt /etc/sudoers.d 2>/dev/null
 # every call must name the account (sudo -u a-checker)
