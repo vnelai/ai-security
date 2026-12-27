@@ -17,4 +17,9 @@ A small AI agent looks up fake customer records, with four controls built around
 Covers: access control, prompt injection, human approval, audit logs.
 Start here: [one-page summary](Lab_01_Agent_Security_Test/Executive_Summary.md), then the [full report](Lab_01_Agent_Security_Test/Report.md).
 
-**Lab 02 (planned):** a red team agent attacks and a blue team agent proposes fixes, with a human approving every change.
+**[Lab 02: No Path to Root](Lab_02_No_Root_Path/)**
+The approval gate and action checker move from root to plain, no-login service accounts, and the agent is left with no sudo rule that reaches root.
+Covers: least privilege for helpers, one-time approvals, failing closed.
+Start here: [one-page summary](Lab_02_No_Root_Path/Executive_Summary.md), then the [full report](Lab_02_No_Root_Path/Report.md).
+
+**Lab 03 (planned):** a red team agent attacks and a blue team agent proposes fixes, with a human approving every change.
