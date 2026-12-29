@@ -22,4 +22,7 @@ The approval gate and action checker move from root to plain, no-login service a
 Covers: least privilege for helpers, one-time approvals, failing closed.
 Start here: [one-page summary](Lab_02_No_Root_Path/Executive_Summary.md), then the [full report](Lab_02_No_Root_Path/Report.md).
 
-**Lab 03 (planned):** a red team agent attacks and a blue team agent proposes fixes, with a human approving every change.
+**[Lab 03: Red vs Blue](Lab_03_Red_Blue/)**
+One AI hides orders in records, another tries to spot them, and a person approves every change.
+Covers: prompt injection testing, scoring from logs, human approval.
+Start here: [one-page summary](Lab_03_Red_Blue/Executive_Summary.md), then the [full report](Lab_03_Red_Blue/Report.md).
